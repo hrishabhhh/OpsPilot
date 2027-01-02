@@ -28,6 +28,25 @@ const createProduct = async (req, res) => {
     });
   }
 };
+
+const getProducts = async (req, res) => {
+  try {
+    const products = await Product.find({ isActive: true });
+
+    return res.status(200).json({
+      success: true,
+      count: products.length,
+      data: products,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
+  }
+};
 module.exports = {
   createProduct,
+  getProducts,
 };
